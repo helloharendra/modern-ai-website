@@ -1,6 +1,4 @@
-Here’s a **professional README.md** you can use for your project **modern-ai-website** based on the live app and typical structure generated via Vercel v0 + React/Next.js.
 
----
 
 # 🚀 Modern AI Website
 
