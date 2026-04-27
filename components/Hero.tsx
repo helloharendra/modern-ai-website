@@ -1,7 +1,139 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Play, Volume2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+
+// Typewriter Effect Component
+function TypewriterText() {
+  const fullText = "Transform your business with AI-powered solutions and cutting-edge digital strategies.";
+  const [displayedText, setDisplayedText] = useState('');
+  const [isComplete, setIsComplete] = useState(false);
+
+  useEffect(() => {
+    if (displayedText.length < fullText.length) {
+      const timer = setTimeout(() => {
+        setDisplayedText(fullText.slice(0, displayedText.length + 1));
+      }, 50);
+      return () => clearTimeout(timer);
+    } else {
+      setIsComplete(true);
+    }
+  }, [displayedText, fullText]);
+
+  return (
+    <span>
+      {displayedText}
+      {!isComplete && <span className="animate-pulse">|</span>}
+    </span>
+  );
+}
+
+// Speaking Character Component with Video Background
+function SpeakingCharacter() {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  return (
+    <div className="relative w-full h-full rounded-3xl overflow-hidden border border-cyan-500/30 bg-gradient-to-b from-slate-800 to-slate-900">
+      {/* Video Background with Animated Overlay */}
+      <video
+        autoPlay
+        loop
+        muted
+        className="absolute inset-0 w-full h-full object-cover opacity-60"
+      >
+        <source
+          src="https://videos.pexels.com/video-files/3209827/3209827-hd_1280_720_25fps.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      {/* Animated Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-slate-800/50" />
+
+      {/* Speaking Character Animation */}
+      <div className="relative z-10 h-full w-full flex flex-col items-center justify-center p-6 space-y-4">
+        {/* Animated Head with Speaking Effect */}
+        <motion.div
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 0.5, repeat: Infinity, repeatType: 'reverse' }}
+          className="relative"
+        >
+          <motion.div
+            animate={{ scale: [1, 1.05, 1] }}
+            transition={{ duration: 0.4, repeat: Infinity, repeatType: 'reverse' }}
+            className="w-32 h-32 rounded-full bg-gradient-to-br from-purple-500 via-purple-600 to-cyan-400 flex items-center justify-center text-6xl shadow-2xl shadow-purple-500/50"
+          >
+            🤖
+          </motion.div>
+
+          {/* Sound Wave Animation */}
+          <motion.div
+            animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 0.8, repeat: Infinity }}
+            className="absolute -right-4 top-1/2 transform -translate-y-1/2"
+          >
+            <Volume2 size={24} className="text-cyan-400" />
+          </motion.div>
+        </motion.div>
+
+        {/* Speaking Indicator Bars */}
+        <div className="flex items-end gap-1">
+          {[1, 2, 3, 4, 5].map((bar) => (
+            <motion.div
+              key={bar}
+              animate={{ height: ['20px', '40px', '30px', '45px', '25px'] }}
+              transition={{ duration: 0.8, repeat: Infinity, delay: bar * 0.1 }}
+              className="w-1.5 bg-gradient-to-t from-purple-500 to-cyan-400 rounded-full"
+            />
+          ))}
+        </div>
+
+        {/* Character Info */}
+        <div className="text-center space-y-2">
+          <p className="text-white font-bold text-lg">AI Expert Speaking</p>
+          <p className="text-cyan-300 text-sm flex items-center justify-center gap-1">
+            <motion.span
+              animate={{ opacity: [0.5, 1] }}
+              transition={{ duration: 0.6, repeat: Infinity }}
+              className="w-2 h-2 bg-green-400 rounded-full"
+            />
+            Live Demo
+          </p>
+        </div>
+
+        {/* Dynamic Message Box */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="mt-4 px-6 py-3 rounded-lg bg-white/10 backdrop-blur-md border border-cyan-500/30 max-w-xs"
+        >
+          <p className="text-cyan-300 text-center text-sm">
+            "Unlock the power of AI to revolutionize your business growth today!"
+          </p>
+        </motion.div>
+
+        {/* Play Button Overlay */}
+        {!isPlaying && (
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            onClick={() => setIsPlaying(true)}
+            className="absolute inset-0 flex items-center justify-center bg-black/30 rounded-3xl hover:bg-black/40 transition-colors"
+          >
+            <motion.div
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-16 h-16 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400 flex items-center justify-center shadow-2xl"
+            >
+              <Play size={32} className="text-white fill-white" />
+            </motion.div>
+          </motion.button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
@@ -64,9 +196,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-lg text-gray-400 max-w-xl leading-relaxed"
+            className="text-lg text-gray-400 max-w-xl leading-relaxed min-h-24"
           >
-            Naya Prayog Technology delivers cutting-edge digital marketing, AI solutions, and web development services that propel your business to unprecedented growth and innovation.
+            <TypewriterText />
           </motion.p>
 
           {/* CTA Buttons */}
@@ -106,14 +238,14 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right Content - Hero Image with Professional Presenter */}
+        {/* Right Content - Speaking Character with Video */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
           className="relative h-96 lg:h-full flex items-center justify-center"
         >
-          {/* Animated Background Circle */}
+          {/* Animated Glow Background */}
           <motion.div
             animate={{
               rotate: 360,
@@ -122,7 +254,7 @@ export function Hero() {
             className="absolute inset-0 rounded-3xl border border-purple-500/30 blur-sm"
           />
 
-          {/* Inner Glow Circle */}
+          {/* Glow Effect */}
           <motion.div
             animate={{
               scale: [1, 1.1, 1],
@@ -132,43 +264,26 @@ export function Hero() {
             className="absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-600/30 to-cyan-500/20 blur-2xl"
           />
 
-          {/* Professional Image Placeholder */}
-          <div className="relative z-10 w-72 h-96 rounded-3xl overflow-hidden border border-cyan-500/30 bg-gradient-to-b from-slate-800 to-slate-900 flex items-center justify-center">
-            <div className="text-center space-y-4">
-              <div className="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center">
-                <span className="text-4xl">👨‍💼</span>
-              </div>
-              <div>
-                <p className="text-white font-semibold text-lg">Expert AI Consultant</p>
-                <p className="text-cyan-400 text-sm">Speaking About Product Innovation</p>
-              </div>
-              <div className="pt-4">
-                <motion.div
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="inline-block px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-500/50 text-cyan-400 text-xs font-semibold"
-                >
-                  🎬 Interactive Demo
-                </motion.div>
-              </div>
-            </div>
+          {/* Speaking Character Video Component */}
+          <div className="relative z-10 w-72 h-96 lg:w-96 lg:h-full max-h-96">
+            <SpeakingCharacter />
           </div>
 
-          {/* Floating Elements */}
+          {/* Floating Info Cards */}
           <motion.div
             animate={{ y: [0, -20, 0] }}
             transition={{ duration: 3, repeat: Infinity }}
-            className="absolute -top-8 right-0 px-4 py-3 rounded-lg glass-effect text-sm font-semibold text-cyan-400"
+            className="absolute -top-8 right-0 px-4 py-3 rounded-lg glass-effect text-sm font-semibold text-cyan-400 whitespace-nowrap"
           >
-            ✨ AI-Powered Solution
+            ✨ Live AI Demo
           </motion.div>
 
           <motion.div
             animate={{ y: [0, 20, 0] }}
             transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
-            className="absolute -bottom-8 left-0 px-4 py-3 rounded-lg glass-effect text-sm font-semibold text-purple-400"
+            className="absolute -bottom-8 left-0 px-4 py-3 rounded-lg glass-effect text-sm font-semibold text-purple-400 whitespace-nowrap"
           >
-            🚀 Next-Gen Technology
+            🎬 Interactive Experience
           </motion.div>
         </motion.div>
       </div>
