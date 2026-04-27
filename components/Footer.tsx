@@ -122,7 +122,7 @@ export function Footer() {
                 href="tel:+91 7991327022"
                 className="text-white font-semibold hover:text-cyan-400 transition-colors"
               >
-                +91 9876 543 210
+                +91 7991327022
               </a>
             </div>
           </div>
