@@ -107,10 +107,10 @@ export function Footer() {
             <div>
               <p className="text-gray-400 text-sm">Email</p>
               <a
-                href="mailto:hello@nayaprayog.com"
+                href="mailto:support@nayaprayog.com"
                 className="text-white font-semibold hover:text-cyan-400 transition-colors"
               >
-                hello@nayaprayog.com
+                support@nayaprayog.com
               </a>
             </div>
           </div>
@@ -119,7 +119,7 @@ export function Footer() {
             <div>
               <p className="text-gray-400 text-sm">Phone</p>
               <a
-                href="tel:+919876543210"
+                href="tel:+91 7991327022"
                 className="text-white font-semibold hover:text-cyan-400 transition-colors"
               >
                 +91 9876 543 210
@@ -131,7 +131,7 @@ export function Footer() {
             <div>
               <p className="text-gray-400 text-sm">Location</p>
               <p className="text-white font-semibold">
-                Bangalore, India
+                Atrauliya,Azamgarh, UP, India, 223223
               </p>
             </div>
           </div>
